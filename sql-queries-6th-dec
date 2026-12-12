@@ -1,0 +1,134 @@
+select * from orders;
+
+-- add one more column in the orders table - order_date
+
+-- alter command : To change the schema 
+
+ALTER TABLE orders
+ADD COLUMN order_date DATE;
+
+select *
+from orders;
+
+update orders 
+set order_date = '2026-10-26'
+where order_id = 1;
+
+-- order_date <= delivery_date
+
+-- execute this query for the entire table, that means no where clause.
+update orders
+set order_date = DATE_SUB(delivery_date, INTERVAL 4 DAY);
+
+SELECT @@sql_safe_updates;
+
+SET sql_safe_updates = 1;
+-- In order to perform an update or delete operation without WHERE clause, we need to disable the safe update mode first.
+-- Error Code: 1175. You are using safe update mode and you tried to update a table without a WHERE that uses a KEY column.  To disable safe mode, toggle the option in Preferences -> SQL Editor and reconnect.
+
+select amount, delivery_date, order_date, order_id
+from orders;
+
+-- Error Code: 1175. You are using safe update mode and you tried to update a table without a WHERE that uses a KEY column.  To disable safe mode, toggle the option in Preferences -> SQL Editor and reconnect.
+update orders
+set order_date = DATE_SUB(delivery_date, INTERVAL 3 DAY)
+where 1 = 1;
+
+delete from orders
+where order_id = 95;
+
+-- 10, 20, 30, 40 & 50
+select order_id, amount, product, datediff(order_date, delivery_date) as date_diff
+from orders
+where order_id = 10 OR order_id = 20 OR order_id = 30 OR order_id = 40 OR order_id = 50;
+
+select order_id, amount, product, datediff(delivery_date, order_date) as date_diff
+from orders
+where order_id IN (10, 20, 30, 40, 50);
+
+select order_id, amount, product, datediff(delivery_date, order_date) as date_diff
+from orders
+where order_id BETWEEN 10 and 50;
+
+-- Datediff(x, y) => x - y
+-- if date x is before date y then datediff will return a negative value.
+
+select * 
+from orders;
+
+-- shipping cost is 1% or order amount
+select order_id, amount, amount * 0.01 as shipping_cost
+from orders;
+
+-- greatest(x, 0) => return x if x > 0 else return 0
+-- greatest(10, 0) => 10
+-- greatest(-6, 0) => 0
+
+-- shipping cost is 0.78%
+select  order_id, 
+		greatest(datediff(delivery_date, order_date), 0) as delivery_days,
+        ROUND(amount * 0.0078, 2) as shipping_cost
+from orders;
+
+-- select datediff('2026-10-30 11:00:00', '2026-10-25 07:30:00');
+
+-- round(1092.1234,  2) => 1092.12
+
+-- CAST function converts the value from one type to another.
+-- cast(value as target_data_type)
+
+ -- greatest(datediff(delivery_date, order_date), 0))
+ 
+-- cast(amount * 1.18 as decimal(10, 2))
+ 
+select order_id, cast(amount * 1.18 as decimal(10, 2)) as amount_with_gst
+from orders;
+
+select * 
+from orders
+where order_id = 50;
+
+update orders
+set order_date = NULL
+where order_id = 42;
+
+
+-- get all the orders with NULL order_date.
+select * 
+from orders
+where order_date IS NOT NULL;
+
+-- count the number of order with null order_date
+select count(*) 
+from orders
+where order_date IS NOT NULL;
+
+-- SELECT order_id,
+--   CONCAT(TRIM(x), ' · ', y) AS col_name,
+--   MONTH(delivery_date) AS due_month,
+--   GREATEST(DATEDIFF(delivered_date, order_date), 0) AS delivery_days,
+--   CAST(ROUND(GREATEST(DATEDIFF(delivered_date, order_date), 0)
+--     * amount, 2) AS DECIMAL(6,2)) AS xyz
+-- FROM orders;
+
+-- Aggregate Functions : Converts multiple values into 1 
+-- SUM, COUNT, MIN, MAX, AVG
+
+select sum(amount) as total_amount
+from orders;
+
+-- count function only counts the NON NULL values.
+
+select *
+from orders;
+
+select count(distinct order_date)
+from orders;
+
+update orders
+set order_date = '2026-10-27'
+where order_id = 2;
+
+
+select count(*), count(order_date)
+from orders;

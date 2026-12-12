@@ -1,0 +1,331 @@
+-- DBMS : Database Management System
+
+create database aiml_dec26_db;
+
+use aiml_dec26_db;
+
+
+-- masai # -- is used for comment
+-- SQL is case-insensitive
+-- create CREATE cReAtE
+create table orders (
+	order_id int PRIMARY KEY,  
+    product varchar(30) not null,
+    amount int not null,
+    delivery_date DATE NOT NULL, 
+    payment_status varchar(20) NOT NULL
+);
+
+describe orders;
+
+select * from orders; -- gives all the rows of the orders table.
+
+insert into orders
+(order_id, product, amount, delivery_date, payment_status)
+values
+(1, 'iphone 18 pro', 200000, '2026-10-30', 'PAID');
+
+INSERT INTO orders
+(order_id, product, amount, delivery_date, payment_status)
+VALUES
+(2, 'Samsung Galaxy S26 Ultra', 155200, '2026-12-13', 'PENDING'),
+(3, 'iPhone 17 Pro', 140100, '2026-08-05', 'PAID'),
+(4, 'iphone 18', 109800, '2026-09-16', 'PAID'),
+(5, 'iPhone 17 Pro', 145500, '2026-11-29', 'PENDING'),
+(6, 'Sony WH-1000XM6', 29300, '2026-10-29', 'PAID'),
+(7, 'PlayStation 6', 55300, '2026-03-23', 'PENDING'),
+(8, 'Apple Watch', 42000, '2026-04-21', 'FAILED'),
+(9, 'Apple Watch', 39600, '2026-07-14', 'PAID'),
+(10, 'PlayStation 6', 61900, '2026-05-16', 'PENDING'),
+(11, 'Canon EOS R6', 207400, '2026-03-05', 'REFUNDED'),
+(12, 'Sony WH-1000XM6', 27900, '2026-05-31', 'PENDING'),
+(13, 'OnePlus 15', 83600, '2026-07-05', 'PAID'),
+(14, 'Canon EOS R6', 182800, '2026-12-05', 'PAID'),
+(15, 'iPad Pro', 126000, '2026-04-30', 'PENDING'),
+(16, 'Sony WH-1000XM6', 29800, '2026-11-22', 'PENDING'),
+(17, 'Samsung Galaxy S26 Ultra', 139300, '2026-04-18', 'PAID'),
+(18, 'Canon EOS R6', 237500, '2026-11-28', 'PAID'),
+(19, 'Samsung Galaxy Buds', 16200, '2026-05-06', 'PAID'),
+(20, 'Sony WH-1000XM6', 29700, '2026-11-24', 'PENDING'),
+(21, 'MacBook Pro', 263800, '2026-01-29', 'PAID'),
+(22, 'iphone 18 pro', 218300, '2026-07-25', 'PAID'),
+(23, 'MacBook Pro', 280900, '2026-10-18', 'PENDING'),
+(24, 'Apple Watch', 41100, '2026-09-13', 'PAID'),
+(25, 'Kindle Paperwhite', 16600, '2026-03-15', 'PAID'),
+(26, 'MacBook Pro', 268300, '2026-10-03', 'PAID'),
+(27, 'OnePlus 15', 73300, '2026-10-26', 'PAID'),
+(28, 'MacBook Pro', 287200, '2026-03-12', 'PAID'),
+(29, 'iphone 18', 129200, '2026-02-26', 'PAID'),
+(30, 'Samsung Galaxy S26 Ultra', 157700, '2026-08-05', 'PAID'),
+(31, 'Sony WH-1000XM6', 30800, '2026-08-28', 'PAID'),
+(32, 'iPhone 17 Pro', 177300, '2026-01-06', 'PENDING'),
+(33, 'iphone 18', 126500, '2026-10-02', 'PENDING'),
+(34, 'LG OLED TV', 140700, '2026-02-27', 'PAID'),
+(35, 'Samsung Galaxy S26 Ultra', 142900, '2026-05-15', 'REFUNDED'),
+(36, 'LG OLED TV', 121900, '2026-02-24', 'PENDING'),
+(37, 'iPad Pro', 121200, '2026-09-17', 'PAID'),
+(38, 'Samsung Galaxy S26 Ultra', 139500, '2026-03-24', 'PAID'),
+(39, 'LG OLED TV', 152100, '2026-01-01', 'PAID'),
+(40, 'Dell XPS 15', 154000, '2026-07-05', 'PENDING'),
+(41, 'PlayStation 6', 70900, '2026-05-03', 'PAID'),
+(42, 'Kindle Paperwhite', 16300, '2026-02-10', 'PAID'),
+(43, 'Dell XPS 15', 197000, '2026-09-30', 'PENDING'),
+(44, 'Samsung Galaxy S26 Ultra', 151900, '2026-10-09', 'PAID'),
+(45, 'iPhone 17 Pro', 177800, '2026-08-05', 'REFUNDED'),
+(46, 'Kindle Paperwhite', 16100, '2026-12-20', 'PAID'),
+(47, 'iPad Pro', 106600, '2026-12-10', 'PAID'),
+(48, 'Dell XPS 15', 201500, '2026-08-20', 'PAID'),
+(49, 'MacBook Pro', 217300, '2026-01-11', 'PAID'),
+(50, 'MacBook Pro', 256600, '2026-01-04', 'PAID'),
+(51, 'Samsung Galaxy Buds', 15600, '2026-02-04', 'FAILED'),
+(52, 'PlayStation 6', 61600, '2026-09-21', 'PAID'),
+(53, 'Samsung Galaxy Buds', 17900, '2026-10-04', 'PAID'),
+(54, 'Kindle Paperwhite', 17800, '2026-10-23', 'PAID'),
+(55, 'LG OLED TV', 133900, '2026-07-28', 'PAID'),
+(56, 'iphone 18', 125700, '2026-07-01', 'PAID'),
+(57, 'Dell XPS 15', 199600, '2026-01-28', 'PAID'),
+(58, 'Samsung Galaxy Buds', 15800, '2026-07-26', 'PENDING'),
+(59, 'LG OLED TV', 149600, '2026-05-08', 'PAID'),
+(60, 'iPhone 17 Pro', 157500, '2026-08-05', 'PAID'),
+(61, 'Dell XPS 15', 166400, '2026-02-08', 'PAID'),
+(62, 'PlayStation 6', 71900, '2026-02-20', 'PAID'),
+(63, 'iPhone 17 Pro', 176100, '2026-02-17', 'FAILED'),
+(64, 'PlayStation 6', 59800, '2026-07-28', 'PAID'),
+(65, 'MacBook Pro', 277300, '2026-01-31', 'PAID'),
+(66, 'iphone 18 pro', 229100, '2026-05-16', 'FAILED'),
+(67, 'LG OLED TV', 133100, '2026-08-05', 'PENDING'),
+(68, 'Canon EOS R6', 241200, '2026-10-12', 'PAID'),
+(69, 'Dell XPS 15', 161300, '2026-06-01', 'PAID'),
+(70, 'iphone 18 pro', 204700, '2026-10-05', 'PAID'),
+(71, 'Apple Watch', 39000, '2026-10-27', 'PAID'),
+(72, 'Kindle Paperwhite', 17600, '2026-03-22', 'PAID'),
+(73, 'iPhone 17 Pro', 139800, '2026-04-06', 'PAID'),
+(74, 'iphone 18', 126300, '2026-05-01', 'PAID'),
+(75, 'Kindle Paperwhite', 16300, '2026-10-24', 'PAID'),
+(76, 'OnePlus 15', 65500, '2026-12-03', 'PAID'),
+(77, 'iPhone 17 Pro', 151100, '2026-05-14', 'PAID'),
+(78, 'Canon EOS R6', 198200, '2026-05-16', 'PAID'),
+(79, 'Samsung Galaxy Buds', 18700, '2026-08-23', 'PAID'),
+(80, 'LG OLED TV', 152600, '2026-01-05', 'PAID'),
+(81, 'OnePlus 15', 86100, '2026-02-07', 'PAID'),
+(82, 'iPhone 17 Pro', 148700, '2026-06-28', 'FAILED'),
+(83, 'Kindle Paperwhite', 14700, '2026-05-26', 'PAID'),
+(84, 'PlayStation 6', 65800, '2026-06-04', 'PAID'),
+(85, 'LG OLED TV', 141200, '2026-01-05', 'PAID'),
+(86, 'iPhone 17 Pro', 150300, '2026-12-06', 'PAID'),
+(87, 'Kindle Paperwhite', 14200, '2026-03-01', 'FAILED'),
+(88, 'Canon EOS R6', 213300, '2026-05-20', 'PAID'),
+(89, 'MacBook Pro', 266300, '2026-04-15', 'PENDING'),
+(90, 'PlayStation 6', 60300, '2026-09-08', 'PAID'),
+(91, 'Kindle Paperwhite', 17600, '2026-02-17', 'PAID'),
+(92, 'PlayStation 6', 60600, '2026-01-02', 'PAID'),
+(93, 'Samsung Galaxy S26 Ultra', 150900, '2026-05-15', 'PAID'); 
+
+select * from orders;
+
+-- CRUD : Create, Read, Update & Delete
+
+-- Read : Select
+
+select order_id, product, amount
+from orders;
+
+select *
+from orders
+where product = 'MacBook Pro';
+
+
+select *
+from orders
+where order_id = 10;
+
+select * 
+from orders
+where payment_status = 'PENDING';
+
+select count(*)
+from orders;
+
+-- order by : sorts the data in ascending order.
+select * 
+from orders
+order by amount desc;
+
+-- get the top 5 costliest orders.
+select * 
+from orders
+order by amount desc
+limit 5;
+
+-- get top 5 cheapest ordes;
+
+select * 
+from orders
+order by amount
+limit 10;
+
+
+-- 
+select * 
+from orders 
+where product = 'MacBook Pro' and amount > 250000
+order by amount desc
+limit 5;
+
+select * 
+from orders 
+where product = 'MacBook Pro' or amount > 100000;
+
+INSERT INTO orders
+(order_id, product, amount, delivery_date, payment_status)
+VALUES
+(94, 'Macbook pro', 170000, '2026-11-13', 'FAILED');
+
+select * 
+from orders 
+where product = 'macbook pro';
+
+
+
+-- By default string comparison is case-insensitive in MySQL, but this can be changed.
+
+-- create, insert, select, where, order by, count, limit 
+
+
+select *
+from orders
+where product = 'iphone 18' or (amount >= 250000 and amount <= 280000);
+
+-- get all the orders where the product contains book
+-- product - %book%
+-- before and after the book there can be any number of characters.
+-- like
+
+-- % -> any number of characters
+
+select * 
+from orders
+where product LIKE '%book%';
+
+-- camera
+
+select * 
+from orders
+where product LIKE '%camera%';
+
+-- MakeMyTrip
+-- JW Marriot
+-- Fairfield by marriot xyz
+-- Courtyard by marriot
+-- Marriot XYZ
+-- select * from hotels where name like '%marriot%'
+
+-- product - 'Sony WH-1000XM6'
+
+-- get the products where XM is present any 
+-- where in the name but after XM there is only 1 character.
+
+
+-- before XM any number of characters but after XM only 1 character.
+-- % : any number of characters
+-- _ : Only 1 character
+select * 
+from orders
+where product LIKE '%XM_';
+
+INSERT INTO orders
+(order_id, product, amount, delivery_date, payment_status)
+VALUES
+(95, 'Sony WH-1000XM6345', 20000, '2026-11-13', 'FAILED');
+
+
+-- before XM there can be any number of characters and it should end with XM
+select * 
+from orders
+where product LIKE '%XM';
+
+-- before XM only 1 char and after XM any number of characters.
+select * 
+from orders
+where product LIKE '_XM%';
+
+select *
+from orders
+where amount >= 180000 and amount <= 200000;
+
+select *
+from orders
+where amount BETWEEN 180000 and 200000;
+
+-- get all the orders which were delivered in oct 2026
+select *
+from orders
+where delivery_date >= '2026-10-01' and delivery_date <= '2026-10-31';
+
+select count(*)
+from orders
+where delivery_date BETWEEN '2026-10-01' and '2026-10-31';
+
+select count(*)
+from orders
+where delivery_date betwEEN '2026-11-01' and '2026-11-30';
+
+-- first arrange based on the product and if 2 products have same name then arrange based on the amount
+select * 
+from orders 
+order by product, amount;
+
+select * 
+from orders 
+order by delivery_date desc;
+
+-- lower() : converts data into small-case
+-- upper() : converts data into capital-case
+-- as keyword is used to give alias.
+select order_id, product, TRIM(upper(product)) as trimmed_product, amount
+from orders;
+
+select * from orders;
+
+
+-- TRIM() function in SQL removes leading and trailing spaces from the beginning and end of a string.
+-- strip function in python = trim function
+
+-- TRIM(upper(product) : convert into upper-case and then remove the leading and trailing spaces.
+-- function chaining
+
+create table students (
+	student_id int PRIMARY KEY auto_increment,  
+    first_name varchar(30) not null,
+    last_name varchar(30) not null,
+    email varchar(50) not null
+);
+
+select *
+from students;
+
+insert into students
+(first_name, last_name, email)
+values
+('Anisha', 'Rathi', 'anisha@gmail.com'),
+('Guru', 'Prasad', 'guru@gmail.com'),
+('Palak', 'Shah', 'palak@gmail.com');
+
+insert into students
+(first_name, last_name, email)
+values
+('Abhishek', 'Srivastava', 'abhishek@gmail.com');
+
+-- Error Code: 1048. Column 'last_name' cannot be null
+
+
+-- concat(s1, s2) => s1 + s2 
+select student_id, concat(first_name, ' ', last_name) as full_name
+from students;
+
+-- ST-001, ST-002
+
+-- delivery_date : DATE : Day, Month, Year
+
+select order_id, year(delivery_date) as year, month(delivery_date) as month, day(delivery_date) as order_date
+from orders;
